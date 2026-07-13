@@ -24,3 +24,78 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes fade-in {
+  0%{
+    opacity: 0;
+  }
+  100%{
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 500ms ease-in forwards;
+}
+
+@keyframes fade-out {
+  0%{
+    opacity: 1;
+  }
+  100%{
+    opacity: 0;
+
+  }
+}
+
+.animate-fade-out {
+  animation: fade-out 500ms ease-out forwards;
+}
+
+@keyframes shift-left {
+  0%{
+    transform: translateX(0);
+  }
+  100%{
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes shift-right {
+  0%{
+    transform: translateX(0);
+  }
+  100%{
+    transform: translateX(100%);
+  }
+}
+
+.animate-shift-left {
+  animation: shift-left 5s ease-in-out;
+}
+
+.animate-shift-right {
+  animation: shift-right 5s ease-in-out;
+}
+
+@keyframes rotate {
+  0%{
+    transform: rotate(0deg);
+  }
+  100%{
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scale-up {
+  0%{
+    transform: rotate(45deg) scale(1);
+  }
+  100%{
+    transform: rotate(45deg) scale(1.1);
+  }
+}
+
+.animate-scale-up {
+  animation: scale-up 5s ease-in-out;
+}

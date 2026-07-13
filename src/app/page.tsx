@@ -1,65 +1,108 @@
+"use client";
 import Image from "next/image";
+import Link from "next/link";
+import Nav from "./components/nav";
+import { useState } from "react";
 
 export default function Home() {
+  const [hoveredButton, setHoveredButton] = useState<"left" | "right" | null>(
+    null,
+  );
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <header className="relative flex flex-col w-full h-screen text-center">
+      <Nav />
+      <main className="h-full flex flex-col justify-center text-[#1A1B1C] text-center">
+        <div className="h-full flex justify-between items-center">
+          <div className={`${hoveredButton === "right" ? "animate-fade-out" : "animate-fade-in"} transition-transform`}>
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/assets/Rectangle 2779.svg"
+              className="absolute top-86 left-0"
+              width={350}
+              height={350}
+              alt="Description"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <Link
+              href="/"
+              onMouseEnter={() => {
+                console.log("left hovered");
+                setHoveredButton("left");
+              }}
+              onMouseLeave={() => setHoveredButton(null)}
+              className="relative cursor-pointer flex items-center gap-3 ml-7"
+            >
+              <Image
+                src="/assets/buttin-icon-shrunk.svg"
+                width={40}
+                height={40}
+                className="rotate-180"
+                alt="Description"
+              />
+              DISCOVER A.I.
+            </Link>
+          </div>
+          <div className="w-full text-center flex justify-center">
+            <h1
+              className={`text-[128px] font-light tracking-[-7%] leading-30 animate-fade-in transition-all duration-700 
+              ${
+                hoveredButton === "left"
+                  ? "translate-x-70"
+                  : hoveredButton === "right"
+                    ? "-translate-x-70"
+                    : "translate-x-0"
+              }
+                `}
+            >
+              <span>Sophisticated</span>
+              <br />
+              <span
+                className={` inline-block transition-transform duration-700
+              ${
+                hoveredButton === "left"
+                  ? "translate-x-35"
+                  : hoveredButton === "right"
+                    ? "-translate-x-35"
+                    : "translate-x-0"
+              }
+                `}
+              >
+                skincare
+              </span>
+            </h1>
+          </div>
+          <div className={`${hoveredButton === "left" ? "animate-fade-out" : "animate-fade-in"} transition-transform`}>
+            <Image
+              src="/assets/Rectangle 2779.svg"
+              className="absolute top-86 right-0 rotate-180"
+              width={350}
+              height={350}
+              alt="Description"
+            />
+            <Link
+              href="/introduction/name"
+              onMouseEnter={() => {
+                console.log("right hovered");
+                setHoveredButton("right");
+              }}
+              onMouseLeave={() => setHoveredButton(null)}
+              className="relative cursor-pointer flex items-center gap-3 mr-7"
+            >
+              TAKE TEST
+              <Image
+                src="/assets/buttin-icon-shrunk.svg"
+                width={40}
+                height={40}
+                alt="Description"
+              />
+            </Link>
+          </div>
+        </div>
+        <div className="absolute bottom-0 left-0 pb-20 pl-35 text-left">
+          SKINSTRIC DEVELOPED AN A.I. THAT CREATES A <br />
+          HIGHLY-PERSONALIZED ROUTINE TAILORED TO <br />
+          WHAT YOUR SKIN NEEDS.
         </div>
       </main>
-    </div>
+    </header>
   );
 }
