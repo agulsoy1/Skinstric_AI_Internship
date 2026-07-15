@@ -6,7 +6,7 @@ export default function TransitionButtons() {
     <div className="h-full flex justify-between items-end mb-4">
       <Link
         href="/"
-        className="relative cursor-pointer flex items-center gap-3 ml-7"
+        className="absolute bottom-0 left-10 cursor-pointer flex items-center gap-3 lg:ml-7"
       >
         <Image
           src="/assets/buttin-icon-shrunk.svg"
@@ -19,7 +19,7 @@ export default function TransitionButtons() {
       </Link>
       <Link
         href="../analysis/analysisChoice"
-        className="relative cursor-pointer flex items-center gap-3 ml-7"
+        className="absolute bottom-0 right-10 cursor-pointer flex items-center gap-3 lg:mr-7"
       >
         Proceed
         <Image

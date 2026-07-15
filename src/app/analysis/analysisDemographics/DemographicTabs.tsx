@@ -13,7 +13,7 @@ export default function DemographicTabs({
   defaults,
 }: DemographicTabsProps) {
   return (
-    <div className="flex flex-col gap-3 w-50">
+    <div className="flex flex-col gap-3 w-full lg:w-50">
       <DemographicCard
         title="RACE"
         value={defaults.race}

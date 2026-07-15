@@ -7,9 +7,13 @@ import { useRouter } from "next/navigation";
 
 type GalleryProps = {
   setLoading: (loading: boolean) => void;
+  setHoveredOption: (value: "camera" | "gallery" | null) => void;
 };
 
-const Gallery = ({ setLoading }: GalleryProps) => {
+const Gallery = ({
+  setLoading,
+  setHoveredOption,
+}: GalleryProps) => {
   const { setField } = useSkinstric();
   const router = useRouter();
   const galleryInputRef = useRef<HTMLInputElement>(null);
@@ -19,7 +23,12 @@ const Gallery = ({ setLoading }: GalleryProps) => {
 
   return (
     <>
-      <button className="absolute z-10 cursor-pointer" onClick={handleClick}>
+      <button
+        onMouseEnter={() => setHoveredOption("gallery")}
+        onMouseLeave={() => setHoveredOption(null)}
+        className="absolute z-10 cursor-pointer transition-transform duration-300 hover:scale-110"
+        onClick={handleClick}
+      >
         <Image
           src="/assets/gallery-icon.svg"
           alt="Gallery"
@@ -49,9 +58,11 @@ const Gallery = ({ setLoading }: GalleryProps) => {
 
               setLoading(false);
 
-              router.push("/analysis/analysisResults");
+              if (galleryInputRef.current) {
+                galleryInputRef.current.value = "";
+              }
 
-              galleryInputRef.current!.value = "";
+              router.push("/analysis/analysisResults");
             } catch (error) {
               console.error("Image analysis failed: ", error);
             }

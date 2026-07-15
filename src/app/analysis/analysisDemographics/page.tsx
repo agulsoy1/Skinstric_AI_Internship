@@ -8,6 +8,7 @@ import { useState } from "react";
 import { capitalizeFirstLetter, getHighest } from "./utils";
 import { Defaults, SelectedOptions, Tab } from "./types";
 import DemographicTabs from "./DemographicTabs";
+import ProceedButton from "@/app/components/proceedButton";
 
 export default function AnalysisDemographics() {
   const { data } = useSkinstric();
@@ -30,10 +31,12 @@ export default function AnalysisDemographics() {
     <div className="flex flex-col">
       <Nav />
       <div className=" flex-1 flex flex-col px-10">
-        <div className="text-[16px]">A.I. ANALYSIS</div>
-        <h1 className="text-[72px]">DEMOGRAPHICS</h1>
-        <h2 className="text-[14px]">PREDICTED RACE & AGE</h2>
-        <div className="flex-1 flex gap-4 w-full">
+        <div className="pb-10 lg:pb-auto">
+          <div className="text-[16px]">A.I. ANALYSIS</div>
+          <h1 className="text-[36px] lg:text-[72px]">DEMOGRAPHICS</h1>
+          <h2 className="text-[14px]">PREDICTED RACE & AGE</h2>
+        </div>
+        <div className="flex-1 flex flex-col lg:flex-row gap-4 w-full">
           <DemographicTabs tab={tab} setTab={setTab} defaults={defaults} />
 
           <AnalysisPanel
@@ -55,6 +58,7 @@ export default function AnalysisDemographics() {
         </div>
         <div className="flex justify-between py-10">
           <BackButton backOption="analysis/analysisResults" />
+          <ProceedButton buttonLabel="Home" proceedOption="/"/>
         </div>
       </div>
     </div>

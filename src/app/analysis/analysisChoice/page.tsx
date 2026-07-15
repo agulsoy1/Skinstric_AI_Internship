@@ -8,6 +8,7 @@ import { useState } from "react";
 
 export default function AnalysisChoice() {
   const [loading, setLoading] = useState(false);
+  const [hoveredOption, setHoveredOption] = useState<"camera" | "gallery" | null>(null);
 
   if (loading) {
     return <LoadingScreen />;
@@ -16,13 +17,13 @@ export default function AnalysisChoice() {
   return (
     <div className="w-full h-screen flex flex-col">
       <Nav />
-      <div className="flex-1 px-10 flex flex-col">
-        <h1>TO START ANALYSIS</h1>
-        <div className="flex-1 flex justify-evenly items-center">
-          <CameraCapture setLoading={setLoading} />
-          <GalleryUpload setLoading={setLoading} />
+      <div className="flex-1 flex flex-col">
+        <h1 className="px-10">TO START ANALYSIS</h1>
+        <div className="flex-1 flex flex-col lg:flex-row justify-center lg:justify-evenly items-center">
+          <CameraCapture setLoading={setLoading} hoveredOption={hoveredOption} setHoveredOption={setHoveredOption} />
+          <GalleryUpload setLoading={setLoading} hoveredOption={hoveredOption} setHoveredOption={setHoveredOption} />
         </div>
-        <div className="flex justify-between mb-4">
+        <div className="flex justify-between">
           <BackButton backOption="/" />
         </div>
       </div>

@@ -56,7 +56,7 @@ const SummaryPage = () => {
                 </div>
                 <div className="flex justify-between h-full w-full mb-4">
                   <BackButton backOption="/"/>
-                  <ProceedButton />
+                  <ProceedButton buttonLabel="Proceed" proceedOption="../analysis/analysisChoice"/>
                 </div>
               </div>
             ) : (

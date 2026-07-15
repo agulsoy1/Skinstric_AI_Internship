@@ -14,7 +14,7 @@ export default function DemographicCard({
   return (
     <button
       onClick={onClick}
-      className={`border-t border-black text-[16px] w-50 h-25 transition-colors duration-300 cursor-pointer 
+      className={`border-t border-black text-[16px] w-full lg:w-50 h-20 lg:h-25 transition-colors duration-300 cursor-pointer 
         ${active 
             ? "bg-[#1a1b1c] hover:bg-black text-white" 
             : "bg-[#f3f3f4] hover:bg-[#e1e1e2]"}`}

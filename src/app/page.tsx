@@ -12,9 +12,11 @@ export default function Home() {
   return (
     <header className="relative flex flex-col w-full h-screen text-center">
       <Nav />
-      <main className="h-full flex flex-col justify-center text-[#1A1B1C] text-center">
+      <main className="h-full flex flex-col justify-center text-[#1A1B1C] text-center overflow-hidden">
         <div className="h-full flex justify-between items-center">
-          <div className={`${hoveredButton === "right" ? "animate-fade-out" : "animate-fade-in"} transition-transform`}>
+          <div
+            className={`hidden lg:block ${hoveredButton === "right" ? "animate-fade-out" : "animate-fade-in"} transition-transform`}
+          >
             <Image
               src="/assets/Rectangle 2779.svg"
               className="absolute top-86 left-0"
@@ -41,9 +43,27 @@ export default function Home() {
               DISCOVER A.I.
             </Link>
           </div>
-          <div className="w-full text-center flex justify-center">
+          <div className="relative w-full flex flex-col items-center lg:block ">
+            <div className="lg:hidden">
+              <div className="absolute md:w-125 md:h-125 w-85 h-85 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                <Image
+                  src="/assets/mid-rombus.svg"
+                  alt="Description"
+                  fill
+                  className={`object-contain`}
+                />
+              </div>
+              <div className="absolute md:w-150 md:h-150 w-105 h-105 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                <Image
+                  src="/assets/mid-rombus.svg"
+                  alt="Description"
+                  fill
+                  className={`object-contain`}
+                />
+              </div>
+            </div>
             <h1
-              className={`text-[128px] font-light tracking-[-7%] leading-30 animate-fade-in transition-all duration-700 
+              className={`text-[50px] md:text-[60px] lg:text-[128px] font-light tracking-[-7%] leading-12 md:leading-15 lg:leading-30 animate-fade-in transition-all duration-700 
               ${
                 hoveredButton === "left"
                   ? "translate-x-70"
@@ -69,8 +89,27 @@ export default function Home() {
                 skincare
               </span>
             </h1>
+            <div className="my-6 text-center text-[14px] md:text-[16px] text-[#1a1b1c83] lg:hidden">
+              Skinstric developed an A.I. that creates a <br />
+              highly-personalized routine tailored to <br />
+              what your skin needs.
+            </div>
+            <Link
+              href="/introduction/name"
+              className="lg:hidden relative cursor-pointer flex items-center gap-3"
+            >
+              <span className="text-[12px]">ENTER EXPERIENCE</span>
+              <Image
+                src="/assets/buttin-icon-shrunk.svg"
+                alt="Description"
+                width={30}
+                height={30}
+              />
+            </Link>
           </div>
-          <div className={`${hoveredButton === "left" ? "animate-fade-out" : "animate-fade-in"} transition-transform`}>
+          <div
+            className={`hidden lg:block ${hoveredButton === "left" ? "animate-fade-out" : "animate-fade-in"} transition-transform`}
+          >
             <Image
               src="/assets/Rectangle 2779.svg"
               className="absolute top-86 right-0 rotate-180"
@@ -97,7 +136,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 pb-20 pl-35 text-left">
+        <div className="hidden lg:block absolute bottom-0 left-0 pb-20 pl-35 text-left">
           SKINSTRIC DEVELOPED AN A.I. THAT CREATES A <br />
           HIGHLY-PERSONALIZED ROUTINE TAILORED TO <br />
           WHAT YOUR SKIN NEEDS.
