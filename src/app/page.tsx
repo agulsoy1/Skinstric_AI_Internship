@@ -31,7 +31,7 @@ export default function Home() {
                 setHoveredButton("left");
               }}
               onMouseLeave={() => setHoveredButton(null)}
-              className="relative cursor-pointer flex items-center gap-3 ml-7"
+              className="relative cursor-not-allowed flex items-center gap-3 ml-7"
             >
               <Image
                 src="/assets/buttin-icon-shrunk.svg"
